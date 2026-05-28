@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AptiPrep AI — Ultimate NSAT & NSET Prep Companion</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for high-quality icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- KaTeX for premium math equations typesetting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+</head>
+<body>
+
+    <!-- Dynamic background canvas/particles -->
+    <div class="bg-orb-container">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-orb orb-3"></div>
+    </div>
+
+    <!-- Phase 1: Authentication & Landing Screen -->
+    <section id="login-screen" class="screen-container active">
+        <div class="login-wrapper">
+            <!-- Left Branding Side -->
+            <div class="login-branding">
+                <div class="brand-badge">
+                    <span class="pulse-dot"></span>
+                    Interactive AI Preparation
+                </div>
+                <h1 class="brand-title">AptiPrep <span class="gradient-text">AI</span></h1>
+                <p class="brand-description">
+                    Unlock entry to India's premier next-gen tech schools. Prepare interactively for Newton School of Technology (NSAT) and Scaler School of Technology (NSET) in one powerful workspace.
+                </p>
+                
+                <div class="branding-features">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div class="feature-info">
+                            <h3>Concept Tutor Chatbot</h3>
+                            <p>Get incremental hints and step-by-step guides on advanced math & logic.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fa-solid fa-gamepad"></i></div>
+                        <div class="feature-info">
+                            <h3>Dual Exam Simulator</h3>
+                            <p>Real MCQ testing with negative marking & integer-input challenge engines.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Login Form Side -->
+            <div class="login-box">
+                <div class="login-header">
+                    <h2>Welcome back</h2>
+                    <p>Sign in to continue your preparation</p>
+                </div>
+
+                <form id="login-form">
+                    <div id="login-error-msg" class="error-msg-box" style="display: none;">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span id="error-text">Invalid username or password</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="student-username">Username</label>
+                        <div class="input-field-wrapper">
+                            <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+                            <input type="text" id="student-username" placeholder="Enter your username" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="student-password">Password</label>
+                        <div class="input-field-wrapper">
+                            <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" id="student-password" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="target-exam">Target Entrance Exam</label>
+                        <div class="input-field-wrapper">
+                            <span class="input-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <select id="target-exam" required>
+                                <option value="" disabled>Select your target exam</option>
+                                <option value="nsat-general" selected>Newton B.Tech NSAT (General)</option>
+                                <option value="nsat-coding">Newton B.Tech NSAT (Coding)</option>
+                                <option value="nset-scaler">Scaler School of Tech NSET</option>
+                                <option value="both">Preparing for Both</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="terms-check">
+                        <label class="checkbox-container">
+                            <input type="checkbox" required checked>
+                            <span class="checkmark"></span>
+                            I agree to the Terms of Service & Privacy Policy
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-glow" id="login-btn">
+                        <span>Enter Workspace</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    
+                    <p class="login-footer-text">
+                        Authorized accounts only. Ensure your selected target exam matches your account tier.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phase 2: Main SPA App Dashboard (Hidden initially) -->
+    <section id="main-app" class="screen-container">
+        <div class="app-shell">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <i class="fa-solid fa-brain logo-icon"></i>
+                        <span>AptiPrep <span class="gradient-text">AI</span></span>
+                    </div>
+                    <button class="sidebar-toggle-btn d-none"><i class="fa-solid fa-bars"></i></button>
+                </div>
+                
+                <div class="user-profile-widget">
+                    <div class="avatar" id="avatar-initials">JD</div>
+                    <div class="profile-info">
+                        <h4 id="user-display-name">Guest Student</h4>
+                        <span class="badge" id="user-target-badge">NSAT Prep</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="active"><a href="#" data-tab="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                        <li><a href="#" data-tab="chatbot"><i class="fa-solid fa-comments"></i> AI Tutor Chatbot</a></li>
+                        <li><a href="#" data-tab="simulator"><i class="fa-solid fa-laptop-code"></i> Exam Simulator</a></li>
+                        <li><a href="#" data-tab="resources"><i class="fa-solid fa-book-open"></i> Formula & Rules</a></li>
+                        <li><a href="#" data-tab="api-settings"><i class="fa-solid fa-sliders"></i> API Settings</a></li>
+                    </ul>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button class="btn btn-secondary btn-sm" id="logout-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <!-- Content injected dynamically via app.js -->
+            </main>
+        </div>
+    </section>
+
+    <!-- Global Glassmorphic Scorecard Details Modal -->
+    <div id="scorecard-modal" class="modal-overlay">
+        <div class="score-modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-date-title">May 28, 2026 Scorecard</h3>
+                <button class="modal-close-btn" id="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="modal-score-badge">
+                <span class="score-value" id="modal-score-val">280/320</span>
+                <span class="score-label" id="modal-score-pct">Accuracy: 87.5%</span>
+            </div>
+            
+            <div class="modal-score-stats">
+                <div class="modal-stat-box">
+                    <span class="modal-stat-label">Correct Answers</span>
+                    <span class="modal-stat-value" style="color: var(--accent-emerald);" id="modal-correct-ans">70 Questions</span>
+                </div>
+                <div class="modal-stat-box">
+                    <span class="modal-stat-label">Incorrect Answers</span>
+                    <span class="modal-stat-value" style="color: var(--accent-rose);" id="modal-incorrect-ans">10 Questions</span>
+                </div>
+                <div class="modal-stat-box">
+                    <span class="modal-stat-label">Exam Segment</span>
+                    <span class="modal-stat-value" id="modal-exam-seg">NSAT General Mock</span>
+                </div>
+                <div class="modal-stat-box">
+                    <span class="modal-stat-label">Time Spent</span>
+                    <span class="modal-stat-value" id="modal-time-spent">112 Mins</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Immersive Testing HUD (Hidden by default) -->
+    <div id="simulator-fullscreen-hud" style="display: none;">
+        <header class="hud-header">
+            <div class="hud-logo">
+                <i class="fa-solid fa-laptop-code"></i>
+                <span id="hud-exam-title">Newton NSAT General Mock</span>
+            </div>
+            <div class="hud-timer">
+                <i class="fa-regular fa-clock"></i>
+                <span id="hud-countdown-clock">03:00:00</span>
+            </div>
+            <div class="hud-actions">
+                <button class="btn btn-secondary btn-sm" id="hud-flag-btn">
+                    <i class="fa-regular fa-flag"></i> Flag Question
+                </button>
+                <button class="btn btn-primary btn-glow btn-sm" id="hud-submit-btn" style="background: var(--accent-emerald); border-color: var(--accent-emerald); box-shadow: 0 0 10px rgba(16,185,129,0.3);">
+                    Submit Exam
+                </button>
+            </div>
+        </header>
+
+        <div class="hud-main-canvas">
+            <!-- Left Column: Question Area -->
+            <div class="hud-question-container">
+                <div class="hud-question-header">
+                    <span class="hud-question-number" id="hud-question-num-label">Question 1 of 10</span>
+                    <span class="hud-question-category" id="hud-question-cat-label">Advanced Math — Calculus</span>
+                </div>
+                <div class="hud-question-prompt" id="hud-question-prompt-text">
+                    Find the derivative of f(x) = x * ln(x) at the point x = e.
+                </div>
+                <div class="hud-answers-area" id="hud-answers-area">
+                    <!-- Choices injected dynamically (MCQ radio list or Numerical keypad) -->
+                </div>
+            </div>
+
+            <!-- Right Column: Blackboard Scratchpad Panel (Collapsible) -->
+            <aside class="hud-scratchpad-panel" id="hud-scratchpad-panel">
+                <div class="hud-scratchpad-header">
+                    <h3><i class="fa-solid fa-chalkboard"></i> Blackboard Scratchpad</h3>
+                    <button class="btn-icon" id="hud-scratchpad-clear-btn" title="Clear board"><i class="fa-solid fa-eraser"></i></button>
+                </div>
+                <textarea class="hud-scratchpad-textarea" id="hud-scratchpad-text" placeholder="Use this workspace for quick calculations, formulas, or scratch work. Scratch notes persist across question navigation..."></textarea>
+            </aside>
+        </div>
+
+        <footer class="hud-footer">
+            <button class="btn btn-secondary" id="hud-prev-btn"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+            <div class="hud-matrix-wrapper">
+                <div class="hud-matrix-scroll" id="hud-matrix-container">
+                    <!-- Nav circles injected dynamically -->
+                </div>
+            </div>
+            <button class="btn btn-secondary" id="hud-next-btn">Next <i class="fa-solid fa-arrow-right"></i></button>
+        </footer>
+    </div>
+
+    <!-- Performance Analytics Dashboard Overlay (Hidden by default) -->
+    <div id="simulator-results-panel" style="display: none;">
+        <div class="results-container">
+            <div class="results-header">
+                <div>
+                    <span class="view-pretitle">Analytics Report</span>
+                    <h1 class="view-title">Performance <span class="gradient-text">Dashboard</span></h1>
+                </div>
+                <button class="btn btn-primary btn-glow" id="results-exit-btn">
+                    <span>Return to Student Hub</span>
+                    <i class="fa-solid fa-house"></i>
+                </button>
+            </div>
+
+            <div class="results-summary-grid">
+                <div class="results-card score-glow-card">
+                    <div class="results-badge">
+                        <span id="res-score-value">36/40</span>
+                        <span class="score-label" id="res-total-possible">Total Points</span>
+                    </div>
+                    <div class="results-meta-row">
+                        <div>
+                            <span class="meta-label">Accuracy Rate</span>
+                            <span class="meta-val" id="res-accuracy-rate">90%</span>
+                        </div>
+                        <div>
+                            <span class="meta-label">Time Elapsed</span>
+                            <span class="meta-val" id="res-time-elapsed">4m 12s</span>
+                        </div>
+                        <div>
+                            <span class="meta-label">Percentile Grade</span>
+                            <span class="meta-val" style="color: var(--accent-cyan);" id="res-percentile">98.4th</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-card progress-rings-card">
+                    <h3>Sectional Performance Rings</h3>
+                    <div class="rings-flex">
+                        <div class="ring-stat">
+                            <div class="svg-ring-container">
+                                <svg class="progress-ring-svg" width="80" height="80">
+                                    <circle class="ring-bg" cx="40" cy="40" r="32"/>
+                                    <circle class="ring-bar ring-math" cx="40" cy="40" r="32" id="ring-math-svg"/>
+                                </svg>
+                                <span class="ring-val" id="ring-math-pct">100%</span>
+                            </div>
+                            <span class="ring-label">Quant Math</span>
+                        </div>
+                        <div class="ring-stat">
+                            <div class="svg-ring-container">
+                                <svg class="progress-ring-svg" width="80" height="80">
+                                    <circle class="ring-bg" cx="40" cy="40" r="32"/>
+                                    <circle class="ring-bar ring-logic" cx="40" cy="40" r="32" id="ring-logic-svg"/>
+                                </svg>
+                                <span class="ring-val" id="ring-logic-pct">67%</span>
+                            </div>
+                            <span class="ring-label">Logical Aptitude</span>
+                        </div>
+                        <div class="ring-stat">
+                            <div class="svg-ring-container">
+                                <svg class="progress-ring-svg" width="80" height="80">
+                                    <circle class="ring-bg" cx="40" cy="40" r="32"/>
+                                    <circle class="ring-bar ring-verbal" cx="40" cy="40" r="32" id="ring-verbal-svg"/>
+                                </svg>
+                                <span class="ring-val" id="ring-verbal-pct">100%</span>
+                            </div>
+                            <span class="ring-label">English Verbal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-card solutions-review-card">
+                <h2>Solutions Review Desk</h2>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: -0.3rem; margin-bottom: 1.5rem;">Contrast your selections with verified solutions and detailed explanations.</p>
+                <div class="solutions-list" id="solutions-review-list">
+                    <!-- Review cards injected dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="keys.js"></script>
+    <script src="questionBank.js"></script>
+    <script src="app.js?v=2.5"></script>
+</body>
+</html>

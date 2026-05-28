@@ -1,0 +1,2 @@
+# Ignore local credentials holding private API keys
+keys.js
